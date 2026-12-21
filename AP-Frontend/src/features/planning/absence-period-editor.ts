@@ -42,8 +42,8 @@ export function createAbsencePeriodEditor(
       </label>
       <p class="period-feedback text-sm text-slate-700 empty:hidden" role="status"></p>
       <div class="flex flex-wrap justify-end gap-2">
-        <button type="button" class="period-cancel rounded-md border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-100 disabled:opacity-60">Abbrechen</button>
-        <button type="submit" class="rounded-md bg-[#26568b] px-3 py-2 text-sm font-semibold text-white hover:bg-[#1c4674] disabled:opacity-60">Zeitraum speichern</button>
+        <button type="button" class="period-cancel button-secondary">Abbrechen</button>
+        <button type="submit" class="button-primary">Zeitraum speichern</button>
       </div>
     </form>
   `

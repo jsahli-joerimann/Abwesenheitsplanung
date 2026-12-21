@@ -7,34 +7,34 @@ export function createToolbar(
   periodActions?: { create: () => void; edit: () => void },
 ) {
   const toolbar = document.createElement('div')
-  toolbar.className = 'flex flex-wrap items-end justify-between gap-x-6 gap-y-3 rounded-lg border border-slate-200 bg-white px-4 py-3 shadow-xs'
+  toolbar.className = 'panel flex flex-wrap items-end justify-between gap-x-6 gap-y-3 px-4 py-3'
   toolbar.innerHTML = `
-    <div class="flex flex-wrap items-end gap-3" role="group" aria-label="Planung filtern">
-      <label class="filter-field">
+    <div class="planning-filters" role="group" aria-label="Planung filtern">
+      <label class="filter-field min-w-0">
         Standort
         <select name="location"><option value="">Alle Standorte</option></select>
       </label>
-      <label class="filter-field">
+      <label class="filter-field min-w-0">
         Firma
         <select name="company"><option value="">Alle Firmen</option></select>
       </label>
-      <label class="filter-field">
+      <label class="filter-field min-w-0">
         Abteilung
         <select name="department"><option value="">Alle Abteilungen</option></select>
       </label>
-      <label class="filter-field">
+      <label class="filter-field min-w-0">
         Mitarbeitersuche
-        <input type="search" name="search" placeholder="Name oder MA-Nr." autocomplete="off">
+        <input type="search" name="search" placeholder="Name oder Nr." autocomplete="off">
       </label>
     </div>
-    <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-      <div class="pb-0.5 text-left sm:text-right">
-        <p class="employee-count text-xs text-slate-600" role="status" aria-live="polite"></p>
+    <div class="flex flex-wrap items-center gap-x-2 gap-y-2 sm:gap-x-5">
+      <div class="basis-full pb-0.5 text-left sm:basis-auto sm:text-right">
+        <p class="employee-count text-xs text-slate-600 tabular-nums" role="status" aria-live="polite"></p>
       </div>
-      <button type="button" class="create-absence-period rounded-md bg-[#26568b] px-3 py-2 text-sm font-semibold text-white hover:bg-[#1c4674]" hidden>
+      <button type="button" class="create-absence-period button-primary" hidden>
         Zeitraum erfassen
       </button>
-      <button type="button" class="edit-absence-period rounded-md border border-slate-300 px-3 py-2 text-sm font-semibold text-[#18385f] hover:bg-slate-100" hidden>
+      <button type="button" class="edit-absence-period button-secondary" hidden>
         Zeitraum bearbeiten
       </button>
     </div>

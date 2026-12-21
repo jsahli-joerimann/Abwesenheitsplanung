@@ -55,7 +55,7 @@ function renderMaster(root: HTMLElement, data: MasterData): void {
       </div>
       <div class="overflow-x-auto" role="region" aria-label="Masterdaten" tabindex="0">
         <table class="w-full min-w-max border-collapse text-left text-sm [&_td]:px-3 [&_td]:py-2 [&_th]:px-3 [&_th]:py-2">
-          <thead class="bg-[#eaf0f7]"><tr></tr></thead><tbody></tbody>
+          <thead class="bg-brand-soft text-brand-ink"><tr></tr></thead><tbody></tbody>
         </table>
       </div>
       <div class="flex flex-wrap items-center justify-between gap-3">
@@ -108,7 +108,7 @@ function renderMaster(root: HTMLElement, data: MasterData): void {
       if (view === 'employees') {
         const link = document.createElement('button')
         link.type = 'button'
-        link.className = 'text-blue-800 underline underline-offset-2'
+        link.className = 'text-brand-strong underline underline-offset-2'
         link.textContent = 'Abwesenheiten anzeigen'
         link.addEventListener('click', () => {
           site.value = ''
@@ -137,7 +137,7 @@ function renderMaster(root: HTMLElement, data: MasterData): void {
   for (const key of Object.keys(fields) as View[]) {
     const button = document.createElement('button')
     button.type = 'button'
-    button.className = 'rounded border border-slate-300 px-3 py-1.5 text-sm aria-pressed:bg-[#26568b] aria-pressed:text-white'
+    button.className = 'rounded-lg border border-slate-300 px-3 py-1.5 text-sm aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white'
     button.textContent = `${titles[key]} (${rows[key].length.toLocaleString('de-CH')})`
     button.addEventListener('click', () => { exactEmployee = undefined; selectView(key) })
     buttons.set(key, button)

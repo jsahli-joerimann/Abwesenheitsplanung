@@ -19,7 +19,7 @@ Für PROD gelten `APP_ENV=production`, die endgültige HTTPS-Origin und dieselbe
 - Die Sitzung läuft nach acht Stunden ab. Das Cookie ist HttpOnly, SameSite=Lax und in Produktion zusätzlich Secure mit `__Host-`-Präfix. Die Datenbank speichert nur den Hash des Sitzungsschlüssels. Schreibende Anfragen verlangen die konfigurierte Origin und den sitzungsgebundenen CSRF-Header. Abmelden beendet die Anwendungssitzung serverseitig. Microsoft-Tokens werden nicht persistiert und gelangen nicht ins Frontend.
 - Betreibe DEV und PROD mit getrennten Datenbanken und Registrierungen. Der Callback verwendet `response_mode=query`, damit das Lax-Flow-Cookie auch auf HTTP-Loopback zurückgesendet wird. PKCE und der einmal verwendbare Flow binden den Code an die gestartete Sitzung. Startbefehle deaktivieren das Uvicorn-Zugriffslog. Protokolliere an vorgeschalteten Proxys keine Callback-Queries, Cookies oder Zugangsdaten.
 
-Ordne die unter **Entra ID → Benutzer** angezeigte Objekt-ID des Firmenkontos einem Syncer-Konto zu. Wenn Microsoft die Anmeldung bestätigt hat und das Syncer-Konto fehlt, zeigt die DEV-Webapp einen Hinweis zur lokalen Freischaltung.
+Ordne die unter **Entra ID → Benutzer** angezeigte Objekt-ID des Firmenkontos einem Konto in der Abwesenheitsplanung zu. Wenn Microsoft die Anmeldung bestätigt hat und die Zuordnung fehlt, zeigt die DEV-Webapp einen Hinweis zur lokalen Freischaltung.
 
 ```bash
 cd AP-Backend

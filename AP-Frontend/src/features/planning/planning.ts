@@ -63,7 +63,7 @@ export function mountPlanning(root: HTMLElement): void {
     }
 
     const panel = document.createElement('section')
-    panel.className = 'overflow-hidden rounded-lg border border-slate-200 bg-white shadow-xs'
+    panel.className = 'panel overflow-hidden'
     panel.setAttribute('aria-label', 'Planungsmatrix')
     const matrix = createMatrix(data.days, data.site_absences, async (employee, day, code, revision) => {
       if (code === null) {
@@ -80,7 +80,7 @@ export function mountPlanning(root: HTMLElement): void {
       period.open(employee.employee_number, day)
     })
     const periodStatus = document.createElement('p')
-    periodStatus.className = 'rounded-md border border-blue-200 bg-blue-50 px-3 py-2 text-sm text-blue-900 empty:hidden'
+    periodStatus.className = 'rounded-lg border border-brand-line bg-brand-soft px-3 py-2 text-sm text-brand-ink empty:hidden'
     periodStatus.setAttribute('role', 'status')
     const period = createAbsencePeriodEditor(data, async (employee, days, code) => {
       const entries = await trackWrite(saveAbsencePeriod(employee.employee_number, days, code))

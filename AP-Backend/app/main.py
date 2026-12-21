@@ -276,7 +276,7 @@ def create_app(database_path: Path = DEMO_DATABASE_PATH, settings: AuthSettings 
         application.state.auth = AuthContext(config, identities, provider)
         yield
 
-    application = FastAPI(title="Syncer API", lifespan=lifespan)
+    application = FastAPI(title="API der Abwesenheitsplanung", lifespan=lifespan)
     application.include_router(auth_router)
     application.include_router(router)
     application.include_router(data_router)

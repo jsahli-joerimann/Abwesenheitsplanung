@@ -52,7 +52,7 @@ export function createAbsenceBatchEditor(
         Neues Kürzel
         <select name="batch_code" required><option value="">Kürzel auswählen</option></select>
       </label>
-      <button type="submit" class="batch-preview-button justify-self-end rounded-md bg-[#26568b] px-3 py-2 text-sm font-semibold text-white hover:bg-[#1c4674] disabled:opacity-60">
+      <button type="submit" class="batch-preview-button button-primary justify-self-end">
         Vorschau anzeigen
       </button>
     </form>
@@ -61,20 +61,20 @@ export function createAbsenceBatchEditor(
       <p class="batch-skipped mt-1 text-xs text-slate-600 empty:hidden"></p>
       <div class="mt-3 max-h-[35dvh] overflow-auto rounded-md border border-slate-200" tabindex="0" role="region" aria-label="Betroffene Tage">
         <table class="w-full text-left text-sm [&_td]:px-3 [&_td]:py-2 [&_th]:px-3 [&_th]:py-2">
-          <thead class="sticky top-0 bg-[#eaf0f7] text-xs text-slate-700">
+          <thead class="sticky top-0 bg-brand-soft text-xs text-brand-ink">
             <tr><th scope="col">Datum</th><th scope="col">Vorher</th><th scope="col">Nachher</th></tr>
           </thead>
           <tbody></tbody>
         </table>
       </div>
       <div class="mt-3 flex flex-wrap items-center justify-end gap-2">
-        <button type="button" class="batch-reselect rounded-md border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-100 disabled:opacity-60">Auswahl ändern</button>
-        <button type="button" class="batch-confirm rounded-md px-3 py-2 text-sm font-semibold text-white disabled:opacity-60"></button>
+        <button type="button" class="batch-reselect button-secondary">Auswahl ändern</button>
+        <button type="button" class="batch-confirm rounded-lg px-3 py-2 text-sm font-semibold text-white disabled:opacity-60"></button>
       </div>
     </section>
     <p class="batch-feedback mt-3 text-sm text-slate-700 empty:hidden" role="status"></p>
     <div class="mt-3 flex justify-end border-t border-slate-200 pt-3">
-      <button type="button" class="batch-cancel rounded-md border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-100 disabled:opacity-60">Abbrechen</button>
+      <button type="button" class="batch-cancel button-secondary">Abbrechen</button>
     </div>
   `
 
@@ -166,8 +166,7 @@ export function createAbsenceBatchEditor(
     confirm.textContent = next === null ? 'Einträge löschen' : 'Änderungen speichern'
     confirm.classList.toggle('bg-red-700', next === null)
     confirm.classList.toggle('hover:bg-red-800', next === null)
-    confirm.classList.toggle('bg-[#26568b]', next !== null)
-    confirm.classList.toggle('hover:bg-[#1c4674]', next !== null)
+    confirm.classList.toggle('button-primary', next !== null)
     form.hidden = true
     previewSection.hidden = false
     feedback.textContent = ''

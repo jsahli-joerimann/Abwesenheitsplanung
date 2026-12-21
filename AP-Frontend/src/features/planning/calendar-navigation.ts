@@ -7,25 +7,25 @@ export function createCalendarNavigation(
   bounds: DateRange, initialDay: string, onChange: (range: DateRange, focusDay?: string) => void,
 ): HTMLElement {
   const navigation = document.createElement('section')
-  navigation.className = 'flex min-w-0 flex-wrap items-center justify-between gap-x-5 gap-y-3 rounded-lg border border-slate-200 bg-white px-4 py-3 shadow-xs'
+  navigation.className = 'panel flex min-w-0 flex-wrap items-center justify-between gap-x-5 gap-y-3 px-4 py-3'
   navigation.setAttribute('aria-label', 'Kalendernavigation')
   navigation.innerHTML = `
     <div class="flex flex-wrap items-center gap-3">
       <div class="flex items-center gap-1" role="group" aria-label="Zeitraum wechseln">
-        <button type="button" data-calendar-step="previous" class="grid size-8 place-items-center rounded-md border border-slate-300 text-base text-slate-700 hover:bg-slate-100 disabled:opacity-40">‹</button>
-        <button type="button" data-calendar-step="next" class="grid size-8 place-items-center rounded-md border border-slate-300 text-base text-slate-700 hover:bg-slate-100 disabled:opacity-40">›</button>
-        <button type="button" class="calendar-today min-h-8 rounded-md border border-slate-300 px-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40">Heute</button>
+        <button type="button" data-calendar-step="previous" class="button-secondary size-8 p-0 text-lg">‹</button>
+        <button type="button" data-calendar-step="next" class="button-secondary size-8 p-0 text-lg">›</button>
+        <button type="button" class="calendar-today button-secondary min-h-8 px-2.5 py-1 text-xs">Heute</button>
       </div>
       <div aria-live="polite" aria-atomic="true">
-        <h2 class="calendar-title text-sm font-semibold text-slate-900"></h2>
+        <h2 class="calendar-title text-sm font-semibold text-brand-ink"></h2>
         <p class="calendar-range text-xs text-slate-600"></p>
       </div>
     </div>
     <div class="flex flex-wrap items-center gap-3">
-      <div class="flex gap-1 rounded-md bg-slate-100 p-1" role="group" aria-label="Kalenderansicht">
-        <button type="button" data-calendar-view="week" class="rounded px-3 py-1.5 text-xs font-semibold text-slate-700 aria-pressed:bg-white aria-pressed:text-blue-900 aria-pressed:shadow-xs">Woche</button>
-        <button type="button" data-calendar-view="month" class="rounded px-3 py-1.5 text-xs font-semibold text-slate-700 aria-pressed:bg-white aria-pressed:text-blue-900 aria-pressed:shadow-xs">Monat</button>
-        <button type="button" data-calendar-view="year" class="rounded px-3 py-1.5 text-xs font-semibold text-slate-700 aria-pressed:bg-white aria-pressed:text-blue-900 aria-pressed:shadow-xs">Jahr</button>
+      <div class="segmented-control" role="group" aria-label="Kalenderansicht">
+        <button type="button" data-calendar-view="week">Woche</button>
+        <button type="button" data-calendar-view="month">Monat</button>
+        <button type="button" data-calendar-view="year">Jahr</button>
       </div>
       <label class="filter-field flex items-center gap-2 [&>input]:h-8 [&>input]:w-36">
         Zu Datum

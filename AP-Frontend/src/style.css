@@ -1,15 +1,100 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand: #116e99;
+  --color-brand-strong: #0d5578;
+  --color-brand-ink: #173d53;
+  --color-brand-soft: #eaf4f8;
+  --color-brand-line: #c9dfe9;
+  --color-brand-surface: #f2f7fb;
+}
+
 @layer base {
   :focus-visible {
-    outline: 2px solid #377bc1;
+    outline: 2px solid var(--color-brand);
     outline-offset: 2px;
   }
 }
 
 @layer components {
+  .app-page {
+    @apply flex min-h-dvh flex-col text-slate-900 antialiased;
+    background: linear-gradient(155deg, #d7e8f4, #e9f2f8 55%, #dfeaf3);
+  }
+
   .app-shell {
     @apply mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8;
+  }
+
+  .app-header {
+    @apply border-b border-brand-strong/50 bg-brand text-white;
+    box-shadow: 0 3px 14px rgb(23 61 83 / 15%);
+  }
+
+  .app-footer {
+    @apply mt-auto border-t border-brand-strong bg-brand-ink text-white;
+  }
+
+  :is(.app-header, .app-footer) :focus-visible {
+    outline-color: #fff;
+  }
+
+  .app-nav-link {
+    @apply rounded-lg px-2.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-strong sm:px-3 sm:text-sm;
+  }
+
+  .app-nav-link[aria-current='page'] {
+    @apply bg-brand-surface text-brand-strong shadow-xs;
+  }
+
+  .panel {
+    @apply rounded-xl border border-brand-line bg-brand-surface;
+    box-shadow: 0 2px 8px rgb(23 61 83 / 6%);
+  }
+
+  .button-primary,
+  .button-secondary {
+    @apply inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm font-semibold transition-colors disabled:opacity-60;
+  }
+
+  .button-primary {
+    @apply bg-brand text-white hover:bg-brand-strong;
+  }
+
+  .button-secondary {
+    @apply border border-slate-300 bg-brand-surface text-brand-ink hover:border-brand-line hover:bg-brand-soft;
+  }
+
+  .segmented-control {
+    @apply flex gap-1 rounded-lg bg-brand-line/55 p-1;
+  }
+
+  .segmented-control button {
+    @apply rounded-md px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:text-brand-strong;
+  }
+
+  .segmented-control button[aria-pressed='true'] {
+    @apply bg-brand text-white shadow-xs;
+  }
+
+  .login-card {
+    @apply relative isolate mx-auto max-w-md overflow-hidden rounded-2xl border border-brand-line bg-brand-surface px-6 py-8 sm:p-8;
+    border-block-start: 3px solid var(--color-brand);
+    box-shadow: 0 12px 36px rgb(23 61 83 / 8%);
+  }
+
+  .login-card::before {
+    position: absolute;
+    z-index: -1;
+    inset-block-start: -2rem;
+    inset-inline-end: -3.25rem;
+    width: 15rem;
+    height: 10rem;
+    background: var(--color-brand);
+    mask: url('./assets/ameise.png') center / contain no-repeat;
+    opacity: 0.09;
+    pointer-events: none;
+    content: '';
   }
 
   #app {
@@ -25,7 +110,7 @@
   }
 
   .filter-field :is(input, select) {
-    @apply h-9 rounded-md border border-slate-300 bg-white px-2.5 text-sm font-normal text-slate-900;
+    @apply h-9 rounded-lg border border-slate-300 bg-brand-soft/75 px-2.5 text-sm font-normal text-slate-900 transition-colors placeholder:text-slate-500 hover:border-brand/50 focus:border-brand focus:bg-white disabled:opacity-60;
   }
 
   .filter-field select {
@@ -36,11 +121,19 @@
     @apply w-48;
   }
 
+  .planning-filters {
+    @apply grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto sm:flex-wrap sm:items-end;
+  }
+
+  .planning-filters .filter-field :is(input, select) {
+    @apply max-sm:w-full max-sm:min-w-0;
+  }
+
   .planning-viewport {
     max-height: clamp(17rem, calc(100dvh - 16rem), 28rem);
     overflow: auto;
-    border-bottom: 1px solid #d8e1ec;
-    scrollbar-color: #9aabc0 #eef3f8;
+    border-bottom: 1px solid var(--color-brand-line);
+    scrollbar-color: #8da9bb #edf3f7;
   }
 
   .planning-viewport:focus-visible {
@@ -56,7 +149,7 @@
     --month-height: 32px;
     --week-height: 29px;
     --day-height: 45px;
-    --grid-line: #e1e8f0;
+    --grid-line: #dce7ee;
     width: calc(var(--employee-width) + var(--date-width) * var(--day-count));
     table-layout: fixed;
     border-collapse: separate;
@@ -94,39 +187,43 @@
   .planning-table thead th {
     position: sticky;
     z-index: 3;
-    color: #243953;
+    color: var(--color-brand-ink);
     font-weight: 600;
   }
 
   .planning-table .calendar-months th {
     top: 0;
     height: var(--month-height);
-    background: #e2eaf4;
+    background: #cfe5f1;
   }
 
   .planning-table .calendar-weeks th {
     top: var(--month-height);
     height: var(--week-height);
-    background: #eef3f9;
+    background: #dfedf5;
   }
 
   .planning-table .calendar-days th {
     top: calc(var(--month-height) + var(--week-height));
     height: var(--day-height);
-    background: #f7f9fc;
+    background: var(--color-brand-surface);
   }
 
   .planning-table .calendar-group {
     padding-inline: 9px;
     text-align: start;
-    border-inline-end-color: #b5c5d8;
+    border-inline-end-color: #b4cbd9;
   }
 
   .planning-table .calendar-months .employee-column {
     z-index: 4;
-    background: #eaf0f7;
+    background: #dfedf5;
     vertical-align: bottom;
     padding-block-end: 11px;
+  }
+
+  .planning-table thead .employee-number {
+    padding-inline: 5px;
   }
 
   .planning-table .employee-column {
@@ -141,18 +238,22 @@
   }
 
   .planning-table .employee-column.first-name {
-    border-inline-end-color: #a6bad1;
+    border-inline-end-color: #a7c1d0;
     box-shadow: 4px 0 6px -4px #23394e70;
   }
 
   .planning-table tbody tr {
-    --row-background: #fff;
+    --row-background: #f9fcfe;
     height: 34px;
     background-color: var(--row-background);
   }
 
   .planning-table tbody tr:nth-child(even) {
-    --row-background: #f7f9fc;
+    --row-background: #edf5fa;
+  }
+
+  .planning-table tbody tr:is(:hover, :focus-within) {
+    --row-background: #e3f1f8;
   }
 
   .planning-table tbody th {
@@ -168,18 +269,18 @@
   }
 
   .planning-table .week-start {
-    border-inline-start: 1px solid #9bafc7;
+    border-inline-start: 1px solid #9cb9ca;
   }
 
   .planning-table tbody .weekend,
   .planning-table .calendar-days .weekend {
-    background: #edf2f8;
+    background: #e3edf5;
   }
 
   .planning-table tbody .today,
   .planning-table .calendar-days .today {
-    background: #e3efff;
-    box-shadow: inset 1px 0 #91b6e3, inset -1px 0 #91b6e3;
+    background: #dceef8;
+    box-shadow: inset 1px 0 #8fb9ce, inset -1px 0 #8fb9ce;
   }
 
   .weekday {
@@ -191,7 +292,7 @@
   }
 
   .today .day-number {
-    @apply bg-[#26568b] text-white;
+    @apply bg-brand text-white;
   }
 
   .absence-marker {
@@ -203,7 +304,7 @@
   }
 
   .add-absence {
-    @apply block h-7 w-full cursor-pointer rounded-sm font-semibold text-blue-800 hover:bg-blue-100 focus-visible:bg-blue-100;
+    @apply block h-7 w-full cursor-pointer rounded-sm font-semibold text-brand-strong hover:bg-brand-line focus-visible:bg-brand-line;
   }
 
   .add-absence::after {

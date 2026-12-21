@@ -1,6 +1,7 @@
 import './style.css'
 
 import { developmentLogin, fetchAuthConfig, fetchSession, logout } from './api/session.ts'
+import brandWordmark from './assets/joerimann_gruppe_dunkel.png'
 import { mountCapacity } from './features/capacity/capacity.ts'
 import { mountHistory } from './features/history/history.ts'
 import { mountMasterPreview } from './features/master/master-preview.ts'
@@ -17,7 +18,9 @@ const navigation = document.querySelectorAll<HTMLAnchorElement>('header nav a')
 const authentication = document.querySelector<HTMLElement>('#authentication')!
 const application = document.querySelector<HTMLElement>('#application')!
 const header = document.querySelector<HTMLElement>('#application-header')!
+const footer = document.querySelector<HTMLElement>('#application-footer')!
 const logoutButton = document.querySelector<HTMLButtonElement>('#logout')!
+const backToTopButton = document.querySelector<HTMLButtonElement>('#back-to-top')!
 const sessionName = document.querySelector<HTMLElement>('#session-name')!
 let hasPlanning = false
 const viewTitles = { '#planung': 'Planung', '#auswertung': 'Auswertung', '#historie': 'Historie', '#masterbestand': 'Masterbestand' } as const
@@ -67,9 +70,10 @@ function showView(): void {
 async function showLogin(): Promise<void> {
   const config = await fetchAuthConfig()
   const card = document.createElement('div')
-  card.className = 'mx-auto max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-xs'
+  card.className = 'login-card'
   card.innerHTML = `
-    <h1 class="text-xl font-semibold text-slate-900">Abwesenheitsplanung</h1>
+    <img src="${brandWordmark}" alt="Jörimann Gruppe" width="771" height="50" class="mb-7 h-auto w-full max-w-64">
+    <h1 class="text-2xl leading-tight font-semibold tracking-tight text-brand-ink">Abwesenheitsplanung</h1>
     <p class="mt-2 text-sm text-slate-600">Melde dich an, um die Planung zu öffnen.</p>
     <p class="login-feedback mt-3 text-sm text-red-800 empty:hidden" role="status"></p>
   `
@@ -77,20 +81,20 @@ async function showLogin(): Promise<void> {
   if (location.hash === '#login-fehler') {
     feedback.textContent = 'Die Anmeldung konnte nicht abgeschlossen werden.'
   } else if (location.hash === '#konto-nicht-freigeschaltet') {
-    feedback.textContent = 'Die Microsoft-Anmeldung war erfolgreich. Dein Firmenkonto ist in Syncer noch nicht freigeschaltet.'
+    feedback.textContent = 'Die Microsoft-Anmeldung war erfolgreich. Dein Firmenkonto ist für die Abwesenheitsplanung noch nicht freigeschaltet.'
   }
   if (config.provider === 'entra') {
     const link = document.createElement('a')
     link.href = '/auth/login'
     link.textContent = 'Mit Microsoft anmelden'
-    link.className = 'mt-4 inline-block rounded-md bg-[#26568b] px-3 py-2 text-sm font-semibold text-white hover:bg-[#1c4674]'
+    link.className = 'button-primary mt-6 min-h-10 w-full'
     card.append(link)
   } else {
     const form = document.createElement('form')
     form.className = 'mt-4 grid gap-3'
     form.innerHTML = `
       <label class="filter-field">Lokales Testprofil<select required name="profile"></select></label>
-      <button class="justify-self-start rounded-md bg-[#26568b] px-3 py-2 text-sm font-semibold text-white hover:bg-[#1c4674] disabled:opacity-60">Anmelden</button>
+      <button class="button-primary justify-self-start">Anmelden</button>
     `
     const select = form.querySelector('select')!
     const button = form.querySelector('button')!
@@ -129,6 +133,7 @@ async function start(): Promise<void> {
     }
     authentication.hidden = true
     application.hidden = false
+    footer.hidden = false
     masterLink.hidden = !session.masterView
     window.addEventListener('hashchange', showView)
     showView()
@@ -136,6 +141,11 @@ async function start(): Promise<void> {
     authentication.replaceChildren(createStatus('Anmeldung nicht verfügbar', 'Prüfe, ob das Backend läuft, und versuche es erneut.', start))
   }
 }
+
+backToTopButton.addEventListener('click', () => {
+  window.scrollTo({ top: 0 })
+  heading.focus({ preventScroll: true })
+})
 
 logoutButton.addEventListener('click', async () => {
   logoutButton.disabled = true

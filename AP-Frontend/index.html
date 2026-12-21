@@ -3,41 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#17263a">
+  <meta name="theme-color" content="#116e99">
   <title>Abwesenheitsplanung</title>
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
-  <header id="application-header" class="bg-[#17263a] text-white" hidden>
-    <div class="app-shell flex min-h-16 flex-wrap items-center gap-x-8 gap-y-2 py-2">
-      <div class="flex shrink-0 items-center gap-3">
-        <span class="grid size-9 place-items-center rounded-md bg-[#3269a8] text-xs font-bold tracking-wide" aria-hidden="true">AP</span>
-        <span class="text-sm font-semibold">Abwesenheitsplanung</span>
+<body class="app-page">
+  <header id="application-header" class="app-header" hidden>
+    <div class="app-shell flex min-h-[4.5rem] flex-wrap items-center gap-x-6 gap-y-2.5 py-3">
+      <div class="grid shrink-0 gap-1.5">
+        <img src="/src/assets/Joerimann_Gruppe_Weiss_hochauflösend.png" alt="Jörimann Gruppe" width="3084" height="200" class="h-auto w-40 sm:w-56">
+        <span class="text-sm leading-tight font-semibold">Abwesenheitsplanung</span>
       </div>
-      <nav class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm" aria-label="Hauptnavigation">
-        <a class="rounded-md px-3 py-2 font-semibold hover:bg-white/10 aria-[current=page]:bg-white/12" aria-current="page" href="#planung">Planung</a>
-        <a class="rounded-md px-3 py-2 font-semibold hover:bg-white/10 aria-[current=page]:bg-white/12" href="#auswertung">Auswertung</a>
-        <span class="flex flex-wrap items-center gap-x-4 gap-y-1 text-slate-300" role="group" aria-label="Geplante Bereiche">
-          <span aria-disabled="true">HR-Export</span>
-          <span class="rounded border border-slate-500 px-1.5 py-0.5 text-[10px]">Geplant</span>
-        </span>
-        <a class="rounded-md px-3 py-2 font-semibold hover:bg-white/10 aria-[current=page]:bg-white/12" href="#historie">Historie</a>
-        <a class="rounded-md px-3 py-2 font-semibold hover:bg-white/10 aria-[current=page]:bg-white/12" href="#masterbestand" hidden>Masterbestand</a>
+      <nav class="order-last flex w-full flex-wrap items-center gap-1 lg:order-none lg:w-auto lg:border-l lg:border-white/35 lg:pl-5" aria-label="Hauptnavigation">
+        <a class="app-nav-link" aria-current="page" href="#planung">Planung</a>
+        <a class="app-nav-link" href="#auswertung">Auswertung</a>
+        <span class="px-2 py-2 text-xs text-[#edf7fc]" aria-disabled="true">HR-Export <span class="text-[11px]">· Geplant</span></span>
+        <a class="app-nav-link" href="#historie">Historie</a>
+        <a class="app-nav-link" href="#masterbestand" hidden>Masterbestand</a>
       </nav>
-      <div class="ml-auto flex items-center gap-2 text-xs text-slate-200">
-        <span class="grid size-8 place-items-center rounded-full bg-white/12 font-semibold" aria-hidden="true">D</span>
-        <span id="session-name"></span>
-        <button id="logout" type="button" class="rounded-md border border-slate-500 px-2.5 py-1.5 text-xs font-semibold hover:bg-white/10">Abmelden</button>
+      <div class="ml-auto flex min-w-0 items-center gap-2.5">
+        <span id="session-name" class="max-w-[12ch] truncate text-xs font-medium sm:max-w-40"></span>
+        <button id="logout" type="button" class="rounded-lg border border-white/50 px-2.5 py-1.5 text-xs font-semibold transition-colors hover:bg-brand-strong disabled:opacity-60">Abmelden</button>
       </div>
     </div>
   </header>
   <main id="application" class="app-shell py-5 sm:py-7" hidden>
-    <h1 tabindex="-1" class="mb-5 text-2xl font-semibold tracking-tight">Planung</h1>
+    <h1 tabindex="-1" class="mb-5 text-[1.625rem] leading-tight font-semibold tracking-tight text-brand-ink">Planung</h1>
     <div id="app"></div>
     <div id="capacity" hidden></div>
     <div id="history" hidden></div>
     <div id="master" hidden></div>
   </main>
   <section id="authentication" class="app-shell py-12"></section>
+  <footer id="application-footer" class="app-footer" hidden>
+    <div class="app-shell flex flex-wrap items-center justify-between gap-2 py-2.5">
+      <span class="text-xs font-semibold">Jörimann Gruppe</span>
+      <button id="back-to-top" type="button" class="rounded-md px-2 py-1.5 text-xs font-semibold transition-colors hover:bg-white/15">
+        Nach oben <span aria-hidden="true">↑</span>
+      </button>
+    </div>
+  </footer>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

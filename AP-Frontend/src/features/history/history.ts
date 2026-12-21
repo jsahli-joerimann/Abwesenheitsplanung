@@ -56,12 +56,12 @@ function appendRows(body: HTMLTableSectionElement, events: readonly HistoryEvent
 
 function renderEvents(root: HTMLElement, events: HistoryEvent[], initialCursor: number | null): void {
   const section = document.createElement('section')
-  section.className = 'min-w-0 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-xs'
+  section.className = 'panel min-w-0 overflow-hidden'
   section.innerHTML = `
     <div class="overflow-x-auto focus-visible:outline-offset-[-2px]" tabindex="0" role="region" aria-label="Änderungstabelle">
       <table class="min-w-[46rem] w-full text-left text-sm tabular-nums [&_td]:px-4 [&_td]:py-2.5 [&_th]:px-4 [&_th]:py-3">
         <caption class="sr-only">Änderungen an Abwesenheiten, neueste zuerst</caption>
-        <thead class="bg-[#eaf0f7] text-xs font-semibold text-slate-700">
+        <thead class="bg-brand-soft text-xs font-semibold text-brand-ink">
           <tr>
             <th scope="col">Zeitpunkt</th>
             <th scope="col">Mitarbeitende</th>
@@ -77,7 +77,7 @@ function renderEvents(root: HTMLElement, events: HistoryEvent[], initialCursor: 
     </div>
     <div class="history-more flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 p-3">
       <p class="text-sm text-slate-600 empty:hidden" role="status"></p>
-      <button type="button" class="ml-auto rounded-md border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-100 disabled:opacity-60">
+      <button type="button" class="button-secondary ml-auto">
         Ältere Änderungen laden
       </button>
     </div>

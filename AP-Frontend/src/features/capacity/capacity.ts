@@ -10,7 +10,7 @@ import type { CapacityView } from './capacity-table.ts'
 export function mountCapacity(root: HTMLElement): () => void {
   root.className = 'grid min-w-0 gap-4'
   root.innerHTML = `
-    <form class="capacity-filters flex flex-wrap items-end gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 shadow-xs" hidden>
+    <form class="capacity-filters panel flex flex-wrap items-end gap-3 px-4 py-3" hidden>
       <label class="filter-field">
         Standort
         <select name="location"><option value="">Alle Standorte</option></select>
@@ -31,15 +31,15 @@ export function mountCapacity(root: HTMLElement): () => void {
         Bis
         <input name="end_day" type="date" required>
       </label>
-      <button type="submit" class="rounded-md bg-[#26568b] px-3 py-2 text-sm font-semibold text-white hover:bg-[#1c4674] disabled:opacity-60">
+      <button type="submit" class="button-primary">
         Auswerten
       </button>
       <p class="capacity-scope min-w-0 flex-1 text-xs text-slate-600 sm:pb-2 sm:text-right" role="status"></p>
     </form>
     <div class="capacity-results grid min-w-0 gap-4"></div>
-    <details class="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-slate-800">
-      <summary class="cursor-pointer font-semibold text-blue-950">Berechnungsregeln</summary>
-      <ul class="mt-2 grid gap-1.5 pl-5 marker:text-blue-600 [&>li]:list-disc">
+    <details class="rounded-xl border border-brand-line bg-brand-soft px-4 py-3 text-sm text-slate-800">
+      <summary class="cursor-pointer font-semibold text-brand-ink">Berechnungsregeln</summary>
+      <ul class="mt-2 grid gap-1.5 pl-5 marker:text-brand [&>li]:list-disc">
         <li>Montag bis Freitag zählt pro Person ein Soll-Personentag. Wochenenden und erfasste Standortfeiertage zählen nicht zum Soll. Standortweite Ferien reduzieren die Verfügbarkeit.</li>
         <li>Ohne Eintrag ist eine Person ganztägig verfügbar. Bei <strong>HF</strong> zählt sie als verfügbar und trägt einen halben Personentag bei. Alle anderen Abwesenheitskürzel, einschliesslich <strong>PF</strong> und <strong>F</strong>, ergeben für den betreffenden Tag keine Verfügbarkeit.</li>
         <li>Die Wochenwerte summieren die Personentage des gewählten Zeitraums. Individuelle Arbeitszeitmodelle folgen nach der fachlichen Klärung.</li>

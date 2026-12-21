@@ -1,15 +1,13 @@
-# Syncer – Zentrale Abwesenheitsplanung
+# Abwesenheitsplanung
 
-**Projekt:** Beekeeper @ Joerimann · **Stand:** 10.12.2026 · **Zielrelease:** v1.0  
+**Stand:** 10.12.2026 · **Zielrelease:** v1.0\
 **Status:** Lokale Webplanung mit SQLite-Speicherung, Historie, Kapazitätsauswertung und serverseitigen Testberechtigungen
-
-> Syncer ist der vorläufige technische Projektname. Der endgültige Anwendungsname ist offen.
 
 ## 1. Ausgangslage und Ziel
 
 Die fünf Standorte der Joerimann Gruppe führen separate Excel-Abwesenheitslisten. Die Planung erfolgt dezentral; Dateisperren, unterschiedliche Formate und manuelle Doppelerfassung in der Zeiterfassung verursachen Aufwand. HR übernimmt heute relevante Abwesenheiten zusätzlich in TimeShepherd bzw. plus-time.
 
-Syncer soll die fünf Excel-Listen durch eine zentrale, webbasierte Abwesenheits- und Kapazitätsplanung ersetzen. Die Oberfläche orientiert sich bewusst an der vertrauten Walenstadter Excel-Liste. Beekeeper wird der primäre Erfassungskanal für Abwesenheiten und die zugehörigen Genehmigungen. HR erhält einen kontrollierten Export für die Zeiterfassung.
+Die Abwesenheitsplanung soll die fünf Excel-Listen durch eine zentrale, webbasierte Planung von Abwesenheiten und Kapazitäten ersetzen. Die Oberfläche orientiert sich bewusst an der vertrauten Walenstadter Excel-Liste. Beekeeper wird der primäre Erfassungskanal für Abwesenheiten und die zugehörigen Genehmigungen. HR erhält einen kontrollierten Export für die Zeiterfassung.
 
 **Leitprinzip:** Bewährte Bedienung erhalten, Daten zentralisieren, manuelle Arbeit reduzieren. Datenintegrität und Nachvollziehbarkeit haben Vorrang vor Automatisierung und Geschwindigkeit.
 
@@ -20,7 +18,7 @@ Nicht im Umfang: ein neues HR-Stammdatensystem, eine eigene allgemeine Genehmigu
 ```mermaid
 flowchart LR
     B[Beekeeper: Antrag und Entscheidung] --> I[Integrationsadapter]
-    I --> S[Syncer Backend]
+    I --> S[Backend der Abwesenheitsplanung]
     W[Webanwendung: Planung und Korrekturen] <--> S
     S <--> D[(Zentrale Datenbank)]
     S --> N[E-Mail und In-App-Meldungen]
@@ -29,13 +27,13 @@ flowchart LR
     H --> T[TimeShepherd / plus-time]
 ```
 
-Beekeeper ist die primäre Quelle für Antrags- und Genehmigungsereignisse. Syncer führt den verbindlichen Datenbestand für die Planung, einschliesslich protokollierter manueller Korrekturen. Die Zeiterfassung bleibt ein eigenständiges System. Transportweg und tatsächliche Importmöglichkeiten sind noch zu verifizieren.
+Beekeeper ist die primäre Quelle für Antrags- und Genehmigungsereignisse. Die Abwesenheitsplanung führt den verbindlichen Datenbestand, einschliesslich protokollierter manueller Korrekturen. Die Zeiterfassung bleibt ein eigenständiges System. Transportweg und tatsächliche Importmöglichkeiten sind noch zu verifizieren.
 
 **Beispiel Ferienantrag:**
 
-1. Mitarbeiter beantragt Ferien in Beekeeper; der Antrag wird an Syncer übermittelt.
-2. Syncer validiert Mitarbeiter, Zeitraum, Status und Überschneidungen. Bei Erfolg erscheinen provisorische Ferien (`PF`) zeitnah in der Planung.
-3. Vorgesetzter erhält die Genehmigungsaufgabe in Beekeeper und prüft die Kapazität in Syncer. Die Bereitstellung der Planung vor der Entscheidung ist fachlich erforderlich; die technische Kopplung ist offen.
+1. Der Mitarbeiter beantragt Ferien in Beekeeper. Beekeeper übermittelt den Antrag an die Abwesenheitsplanung.
+2. Die Abwesenheitsplanung prüft Mitarbeiter, Zeitraum, Status und Überschneidungen. Bei Erfolg erscheinen provisorische Ferien (`PF`) zeitnah in der Planung.
+3. Der Vorgesetzte erhält die Genehmigungsaufgabe in Beekeeper und prüft die Kapazität in der Abwesenheitsplanung. Die Bereitstellung der Planung vor der Entscheidung ist fachlich erforderlich. Die technische Kopplung ist offen.
 4. Genehmigung setzt den zugehörigen Eintrag auf `F`; Ablehnung entfernt ihn aus der aktiven Planung. Änderungen und Stornierungen werden ebenfalls verarbeitet; die Historie bleibt erhalten.
 5. Genehmigte, exportrelevante Abwesenheiten werden für HR bereitgestellt. HR prüft, exportiert und bestätigt den tatsächlichen Import, sofern das Zielsystem einen geeigneten Import unterstützt.
 
@@ -85,7 +83,7 @@ Die folgenden Anforderungen sind die konsolidierte fachliche Basis. Technische D
 
 Optionale Gruppierung nach Abteilungen, einklappbare Gruppen und direkt sichtbare Kapazitätskennzahlen sind sinnvolle UI-Erweiterungen. Die restlichen drei Standortdateien sind noch zu untersuchen. Die finale Legende folgt erst danach.
 
-Vorgesehene Hauptbereiche: **Planung**, **Auswertung**, **HR-Export**, **Historie** sowie ein geschützter Administrationsbereich. Die Planung ist die Startseite. Firmenbranding und exakte Farben sind noch nicht finalisiert.
+Vorgesehene Hauptbereiche: **Planung**, **Auswertung**, **HR-Export**, **Historie** sowie ein geschützter Administrationsbereich. Die Planung ist die Startseite. Die Kopfzeile verwendet die weisse Wortmarke der Jörimann Gruppe auf der Markenfarbe `#116e99`. Über die Fusszeile gelangt man zurück zum Seitenanfang.
 
 ## 5. Fachliches Modell und offene Regeln
 
@@ -109,7 +107,7 @@ Abwesenheitsart, Antragsstatus und Dauer getrennt modellieren. `PF` und `F` sind
 | Stammdaten | Initiales Importformat, verbindliche MA-Nr. und externe Zuordnung (Abacus/Beekeeper), Umgang mit Ein-/Austritten und Standortwechseln. |
 | HR | Unterstützte Import-/API-Schnittstelle von TimeShepherd/plus-time, Codes, Stunden/Tage, Korrekturen, Duplikate, Rückmeldung. Exportweg noch offen. |
 | Sicherheit / IT | Microsoft Entra ID für SSO festgelegt. Die DEV- und PROD-Registrierungen sind bestätigt. Die Konfiguration und Live-Abnahme sowie Hosting, PostgreSQL, E-Mail-Dienst, Datenschutz, Detailrechte für HR und Administration und Aufbewahrung sind offen. |
-| Produkt / Rollout | Anwendungsname, Einführungskonzept (Pilot empfohlen, nicht beschlossen), Verantwortlichkeiten und Schulung. |
+| Produkt / Rollout | Einführungskonzept (Pilot empfohlen, nicht beschlossen), Verantwortlichkeiten und Schulung. |
 
 Die offenen Punkte dürfen nicht durch stillschweigend erfundene Produktionsregeln ersetzt werden. Lokale Prototypen dürfen ausdrücklich gekennzeichnete Annahmen verwenden.
 
@@ -130,7 +128,7 @@ Geschäftslogik, Berechtigungen und Validierung gehören ins Backend, nicht in d
 Struktur der aktuellen Webprojekte
 
 ```text
-Syncer/
+Abwesenheitsplanung/
 ├── README.md
 ├── AGENTS.md
 ├── AP-Backend/

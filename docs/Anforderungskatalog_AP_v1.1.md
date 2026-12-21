@@ -1,6 +1,6 @@
 # Anforderungskatalog – Zentrale Abwesenheits- und Kapazitätsplanung
 
-**Projekt:** AP – Absence Planner (vorläufiger Projektname)\
+**Projekt:** Abwesenheitsplanung\
 **Unternehmen:** Joerimann Gruppe\
 **Version:** 1.1\
 **Stand:** 10. Dezember 2026\

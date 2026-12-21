@@ -24,20 +24,20 @@ export function createAbsenceEditor(status: HTMLElement) {
     <div class="flex items-center justify-between gap-3">
       <h2 id="absence-editor-title" class="text-sm font-semibold">Abwesenheit erfassen</h2>
       <button type="button"
-        class="min-h-9 shrink-0 rounded-md bg-[#17385d] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#214e7c]">
+        class="button-secondary min-h-9 shrink-0 py-1.5 text-xs">
         Schliessen
       </button>
     </div>
     <p id="absence-editor-target" class="mt-2 text-xs text-slate-600"></p>
     <p class="absence-current mt-2 text-xs font-medium text-slate-700 empty:hidden"></p>
     <button type="button" hidden
-      class="absence-approve mt-3 min-h-9 w-full rounded-md bg-[#26568b] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#1c4674] disabled:opacity-60">
+      class="absence-approve button-primary mt-3 min-h-9 w-full py-1.5">
       Ferien genehmigen
     </button>
     <div class="absence-options mt-3 grid gap-1" role="group" aria-label="Abwesenheitsart"></div>
     <div class="absence-actions mt-3 grid gap-2" hidden>
       <button type="button"
-        class="absence-confirm min-h-9 rounded-md bg-[#26568b] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#1c4674] disabled:opacity-60">
+        class="absence-confirm button-primary min-h-9 py-1.5">
         Änderung speichern
       </button>
       <button type="button"
@@ -49,7 +49,7 @@ export function createAbsenceEditor(status: HTMLElement) {
       <p class="text-sm font-medium text-slate-900">Diesen Eintrag löschen?</p>
       <div class="mt-3 flex flex-wrap justify-end gap-2">
         <button type="button"
-          class="absence-cancel-delete min-h-9 rounded-md border border-slate-200 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-60">
+          class="absence-cancel-delete button-secondary min-h-9 py-1.5">
           Abbrechen
         </button>
         <button type="button"
@@ -194,7 +194,7 @@ export function createAbsenceEditor(status: HTMLElement) {
   for (const code of Object.keys(absenceDisplay) as AbsenceCode[]) {
     const button = document.createElement('button')
     button.type = 'button'
-    button.className = 'flex min-h-8 items-center gap-2.5 rounded px-2 py-1 text-left text-sm hover:bg-slate-100 aria-pressed:bg-blue-100'
+    button.className = 'flex min-h-8 items-center gap-2.5 rounded px-2 py-1 text-left text-sm hover:bg-slate-100 aria-pressed:bg-brand-soft'
     const marker = createAbsenceMarker(code, true)
     marker.classList.add('legend-marker')
     button.append(marker, absenceDisplay[code].label)

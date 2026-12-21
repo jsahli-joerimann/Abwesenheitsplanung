@@ -1,4 +1,4 @@
-# AGENTS.md – Syncer
+# AGENTS.md – Abwesenheitsplanung
 
 ## Project context
 
