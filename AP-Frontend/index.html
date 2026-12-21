@@ -4,14 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#116e99">
+  <link rel="icon" type="image/png" sizes="96x96" href="/src/assets/Abwesenheitsplanung_AppIcon.png">
   <title>Abwesenheitsplanung</title>
 </head>
 <body class="app-page">
   <header id="application-header" class="app-header" hidden>
-    <div class="app-shell flex min-h-[4.5rem] flex-wrap items-center gap-x-6 gap-y-2.5 py-3">
-      <div class="grid shrink-0 gap-1.5">
-        <img src="/src/assets/Joerimann_Gruppe_Weiss_hochauflösend.png" alt="Jörimann Gruppe" width="3084" height="200" class="h-auto w-40 sm:w-56">
-        <span class="text-sm leading-tight font-semibold">Abwesenheitsplanung</span>
+    <div class="app-shell flex min-h-[4.5rem] flex-wrap items-center gap-x-3 gap-y-2.5 py-3 sm:gap-x-6">
+      <div class="flex shrink-0 items-center gap-2 sm:gap-3">
+        <img src="/src/assets/Abwesenheitsplanung_AppIcon.png" alt="" width="96" height="96" class="size-7 shrink-0 rounded-md ring-1 ring-white/25 sm:size-10 sm:rounded-lg">
+        <div class="grid gap-1.5">
+          <img src="/src/assets/Joerimann_Gruppe_Weiss_hochauflösend.png" alt="Jörimann Gruppe" width="3084" height="200" class="h-auto w-32 min-[420px]:w-40 sm:w-56">
+          <span class="text-xs leading-tight font-semibold sm:text-sm">Abwesenheitsplanung</span>
+        </div>
       </div>
       <nav class="order-last flex w-full flex-wrap items-center gap-1 lg:order-none lg:w-auto lg:border-l lg:border-white/35 lg:pl-5" aria-label="Hauptnavigation">
         <a class="app-nav-link" aria-current="page" href="#planung">Planung</a>
@@ -35,11 +39,8 @@
   </main>
   <section id="authentication" class="app-shell py-12"></section>
   <footer id="application-footer" class="app-footer" hidden>
-    <div class="app-shell flex flex-wrap items-center justify-between gap-2 py-2.5">
-      <span class="text-xs font-semibold">Jörimann Gruppe</span>
-      <button id="back-to-top" type="button" class="rounded-md px-2 py-1.5 text-xs font-semibold transition-colors hover:bg-white/15">
-        Nach oben <span aria-hidden="true">↑</span>
-      </button>
+    <div class="app-shell flex min-h-12 items-center py-2.5">
+      <span class="text-xs font-semibold">Abwesenheitsplanung - Jörimann Gruppe</span>
     </div>
   </footer>
   <script type="module" src="/src/main.ts"></script>

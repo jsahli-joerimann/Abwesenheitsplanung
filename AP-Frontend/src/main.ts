@@ -1,7 +1,7 @@
 import './style.css'
 
 import { developmentLogin, fetchAuthConfig, fetchSession, logout } from './api/session.ts'
-import brandWordmark from './assets/joerimann_gruppe_dunkel.png'
+import brandWordmark from './assets/Joerimann_Gruppe_Weiss_hochauflösend.png'
 import { mountCapacity } from './features/capacity/capacity.ts'
 import { mountHistory } from './features/history/history.ts'
 import { mountMasterPreview } from './features/master/master-preview.ts'
@@ -20,7 +20,6 @@ const application = document.querySelector<HTMLElement>('#application')!
 const header = document.querySelector<HTMLElement>('#application-header')!
 const footer = document.querySelector<HTMLElement>('#application-footer')!
 const logoutButton = document.querySelector<HTMLButtonElement>('#logout')!
-const backToTopButton = document.querySelector<HTMLButtonElement>('#back-to-top')!
 const sessionName = document.querySelector<HTMLElement>('#session-name')!
 let hasPlanning = false
 const viewTitles = { '#planung': 'Planung', '#auswertung': 'Auswertung', '#historie': 'Historie', '#masterbestand': 'Masterbestand' } as const
@@ -72,7 +71,9 @@ async function showLogin(): Promise<void> {
   const card = document.createElement('div')
   card.className = 'login-card'
   card.innerHTML = `
-    <img src="${brandWordmark}" alt="Jörimann Gruppe" width="771" height="50" class="mb-7 h-auto w-full max-w-64">
+    <div class="mb-7 w-fit max-w-full rounded-lg bg-brand px-3 py-2.5">
+      <img src="${brandWordmark}" alt="Jörimann Gruppe" width="3084" height="200" class="h-auto w-60 max-w-full">
+    </div>
     <h1 class="text-2xl leading-tight font-semibold tracking-tight text-brand-ink">Abwesenheitsplanung</h1>
     <p class="mt-2 text-sm text-slate-600">Melde dich an, um die Planung zu öffnen.</p>
     <p class="login-feedback mt-3 text-sm text-red-800 empty:hidden" role="status"></p>
@@ -141,11 +142,6 @@ async function start(): Promise<void> {
     authentication.replaceChildren(createStatus('Anmeldung nicht verfügbar', 'Prüfe, ob das Backend läuft, und versuche es erneut.', start))
   }
 }
-
-backToTopButton.addEventListener('click', () => {
-  window.scrollTo({ top: 0 })
-  heading.focus({ preventScroll: true })
-})
 
 logoutButton.addEventListener('click', async () => {
   logoutButton.disabled = true

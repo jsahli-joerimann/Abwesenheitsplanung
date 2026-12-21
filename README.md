@@ -83,7 +83,7 @@ Die folgenden Anforderungen sind die konsolidierte fachliche Basis. Technische D
 
 Optionale Gruppierung nach Abteilungen, einklappbare Gruppen und direkt sichtbare Kapazitätskennzahlen sind sinnvolle UI-Erweiterungen. Die restlichen drei Standortdateien sind noch zu untersuchen. Die finale Legende folgt erst danach.
 
-Vorgesehene Hauptbereiche: **Planung**, **Auswertung**, **HR-Export**, **Historie** sowie ein geschützter Administrationsbereich. Die Planung ist die Startseite. Die Kopfzeile verwendet die weisse Wortmarke der Jörimann Gruppe auf der Markenfarbe `#116e99`. Über die Fusszeile gelangt man zurück zum Seitenanfang.
+Vorgesehene Hauptbereiche: **Planung**, **Auswertung**, **HR-Export**, **Historie** sowie ein geschützter Administrationsbereich. Die Planung ist die Startseite. Die Kopfzeile verwendet die weisse Wortmarke der Jörimann Gruppe und das kompakte App-Symbol auf der Markenfarbe `#116e99`. Das App-Symbol erscheint auch im Browser-Tab.
 
 ## 5. Fachliches Modell und offene Regeln
 

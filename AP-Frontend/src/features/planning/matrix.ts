@@ -46,17 +46,18 @@ export function createMatrix(
   table.createCaption().textContent = 'Planungsmatrix nach Mitarbeitenden und Kalendertag'
   table.caption?.classList.add('sr-only')
 
-  const columns = document.createElement('colgroup')
+  const employeeColumnGroup = document.createElement('colgroup')
   for (const { style } of employeeColumns) {
     const col = document.createElement('col')
     col.className = style
-    columns.append(col)
+    employeeColumnGroup.append(col)
   }
+  const dateColumnGroup = document.createElement('colgroup')
   const dateColumn = document.createElement('col')
   dateColumn.className = 'calendar-date'
   dateColumn.span = days.length
-  columns.append(dateColumn)
-  table.append(columns)
+  dateColumnGroup.append(dateColumn)
+  table.append(employeeColumnGroup, dateColumnGroup)
 
   const head = table.createTHead()
   const months = head.insertRow()
@@ -67,14 +68,21 @@ export function createMatrix(
   dates.className = 'calendar-days'
   const body = table.createTBody()
 
+  const employeeGroupHeader = document.createElement('th')
+  employeeGroupHeader.className = 'employee-group'
+  employeeGroupHeader.scope = 'colgroup'
+  employeeGroupHeader.colSpan = employeeColumns.length
+  employeeGroupHeader.rowSpan = 2
+  employeeGroupHeader.textContent = 'Mitarbeitende'
+  months.append(employeeGroupHeader)
+
   for (const { key, label, style } of employeeColumns) {
     const cell = document.createElement('th')
     cell.id = `planning-column-${key}`
     cell.className = `employee-column ${style}`
     cell.scope = 'col'
-    cell.rowSpan = 3
     cell.textContent = label
-    months.append(cell)
+    dates.append(cell)
   }
 
   const monthIds = appendGroupHeaders(months, groupDays(days, (day) => ({ key: day.month, label: day.month })))
@@ -204,8 +212,8 @@ export function createMatrix(
 
   function scrollToDay(iso: string): void {
     const day = document.getElementById(`planning-day-${iso}`)
-    const frozenEdge = months.querySelector('.employee-column.first-name')?.getBoundingClientRect().right
-    if (day && frozenEdge !== undefined) {
+    if (day) {
+      const frozenEdge = employeeGroupHeader.getBoundingClientRect().right
       viewport.scrollLeft += day.getBoundingClientRect().left - frozenEdge
     }
   }
