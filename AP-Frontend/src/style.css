@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid #377bc1;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .app-shell {
+    @apply mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8;
+  }
+
+  #app {
+    @apply grid min-w-0 gap-4;
+  }
+
+  #app > [hidden] {
+    display: none;
+  }
+
+  .filter-field {
+    @apply grid gap-1 text-xs font-medium text-slate-700;
+  }
+
+  .filter-field :is(input, select) {
+    @apply h-9 rounded-md border border-slate-300 bg-white px-2.5 text-sm font-normal text-slate-900;
+  }
+
+  .filter-field select {
+    @apply min-w-36;
+  }
+
+  .filter-field input {
+    @apply w-48;
+  }
+
+  .planning-viewport {
+    max-height: clamp(17rem, calc(100dvh - 16rem), 28rem);
+    overflow: auto;
+    border-bottom: 1px solid #d8e1ec;
+    scrollbar-color: #9aabc0 #eef3f8;
+  }
+
+  .planning-viewport:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .planning-table {
+    --number-width: 115px;
+    --last-name-width: 120px;
+    --first-name-width: 105px;
+    --employee-width: calc(var(--number-width) + var(--last-name-width) + var(--first-name-width));
+    --date-width: 42px;
+    --month-height: 32px;
+    --week-height: 29px;
+    --day-height: 45px;
+    --grid-line: #e1e8f0;
+    width: calc(var(--employee-width) + var(--date-width) * var(--day-count));
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    isolation: isolate;
+  }
+
+  .planning-table :is(th, td) {
+    border-inline-end: 1px solid var(--grid-line);
+    border-block-end: 1px solid var(--grid-line);
+  }
+
+  .planning-table .employee-number {
+    width: var(--number-width);
+    inset-inline-start: 0;
+  }
+
+  .planning-table .last-name {
+    width: var(--last-name-width);
+    inset-inline-start: var(--number-width);
+  }
+
+  .planning-table .first-name {
+    width: var(--first-name-width);
+    inset-inline-start: calc(var(--number-width) + var(--last-name-width));
+  }
+
+  .planning-table .calendar-date {
+    width: var(--date-width);
+    text-align: center;
+  }
+
+  .planning-table thead th {
+    position: sticky;
+    z-index: 3;
+    color: #243953;
+    font-weight: 600;
+  }
+
+  .planning-table .calendar-months th {
+    top: 0;
+    height: var(--month-height);
+    background: #e2eaf4;
+  }
+
+  .planning-table .calendar-weeks th {
+    top: var(--month-height);
+    height: var(--week-height);
+    background: #eef3f9;
+  }
+
+  .planning-table .calendar-days th {
+    top: calc(var(--month-height) + var(--week-height));
+    height: var(--day-height);
+    background: #f7f9fc;
+  }
+
+  .planning-table .calendar-group {
+    padding-inline: 9px;
+    text-align: start;
+    border-inline-end-color: #b5c5d8;
+  }
+
+  .planning-table .calendar-months .employee-column {
+    z-index: 4;
+    background: #eaf0f7;
+    vertical-align: bottom;
+    padding-block-end: 11px;
+  }
+
+  .planning-table .employee-column {
+    position: sticky;
+    z-index: 2;
+    overflow: hidden;
+    padding-inline: 8px;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background-color: var(--row-background, #fff);
+  }
+
+  .planning-table .employee-column.first-name {
+    border-inline-end-color: #a6bad1;
+    box-shadow: 4px 0 6px -4px #23394e70;
+  }
+
+  .planning-table tbody tr {
+    --row-background: #fff;
+    height: 34px;
+    background-color: var(--row-background);
+  }
+
+  .planning-table tbody tr:nth-child(even) {
+    --row-background: #f7f9fc;
+  }
+
+  .planning-table tbody th {
+    font-weight: 600;
+  }
+
+  .planning-table tbody .employee-number {
+    color: #475569;
+  }
+
+  .planning-table tbody .calendar-date {
+    padding: 2px;
+  }
+
+  .planning-table .week-start {
+    border-inline-start: 1px solid #9bafc7;
+  }
+
+  .planning-table tbody .weekend,
+  .planning-table .calendar-days .weekend {
+    background: #edf2f8;
+  }
+
+  .planning-table tbody .today,
+  .planning-table .calendar-days .today {
+    background: #e3efff;
+    box-shadow: inset 1px 0 #91b6e3, inset -1px 0 #91b6e3;
+  }
+
+  .weekday {
+    @apply block text-[10px] font-medium leading-4 text-slate-600;
+  }
+
+  .day-number {
+    @apply mx-auto block w-5 rounded-sm text-center text-xs leading-5;
+  }
+
+  .today .day-number {
+    @apply bg-[#26568b] text-white;
+  }
+
+  .absence-marker {
+    @apply flex min-h-6 w-full items-center justify-center rounded-[3px] px-1 text-[11px] leading-none font-bold no-underline;
+  }
+
+  .legend-marker {
+    @apply min-h-5 w-7 shrink-0;
+  }
+
+  .add-absence {
+    @apply block h-7 w-full cursor-pointer rounded-sm font-semibold text-blue-800 hover:bg-blue-100 focus-visible:bg-blue-100;
+  }
+
+  .add-absence::after {
+    content: '+';
+    visibility: hidden;
+  }
+
+  .add-absence:is(:hover, :focus-visible, [aria-expanded='true'])::after {
+    visibility: visible;
+  }
+
+  .absence-editor {
+    position: fixed;
+    inset: auto;
+    width: min(18rem, calc(100vw - 12px));
+    max-height: calc(100dvh - 12px);
+    overflow: auto;
+  }
+
+  .absence-options[aria-disabled='true'] {
+    opacity: 0.65;
+  }
+}
+
+@media (max-width: 600px) {
+  .planning-table {
+    --number-width: 96px;
+    --last-name-width: 71px;
+    --first-name-width: 63px;
+    --date-width: 38px;
+  }
+
+  .planning-table .employee-column {
+    padding-inline: 5px;
+    font-size: 0.6875rem;
+  }
+}

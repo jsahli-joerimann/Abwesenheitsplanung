@@ -1,0 +1,5 @@
+fastapi==0.166.0
+uvicorn==0.56.0
+msal==1.40.0
+PyJWT[crypto]==2.15.1
+python-dotenv==1.2.2

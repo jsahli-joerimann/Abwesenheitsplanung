@@ -1,0 +1,33 @@
+# Local configuration and credentials
+.env
+.env.*
+!/AP-Backend/.env.example
+*.local
+/.vscode/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Planning data, exports, and backups
+.data/
+data-migration/
+exports/
+backups/
+*.[Cc][Ss][Vv]
+*.[Tt][Ss][Vv]
+*.[Xx][Ll][Ss]*
+*.[Oo][Dd][Ss]
+*.sqlite*
+*.db
+*.db-*
+*.bak
+
+# Dependencies, build output, caches, and logs
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+dist-ssr/
+*.log
